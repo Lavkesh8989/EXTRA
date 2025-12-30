@@ -1,0 +1,54 @@
+
+CREATE DATABASE school_db;
+
+USE school_db;
+
+CREATE TABLE STUDENT (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(50),
+    email VARCHAR(50),
+    dob DATE,
+    marks INT
+);
+INSERT INTO STUDENT (name, email, dob, marks) 
+VALUES 
+('Lavkesh Prasad', 'lavkesh@gmail.com', '2005-03-25', 85),
+('Jane Smith', 'janesmith@gmail.com', '2006-07-14', 72),
+('Alice Johnson', 'alice@gmail.com', '2005-11-18', 95),
+('Bob Brown', 'bob@gmail.com', '2006-01-12', 65),
+('Charlie Davis', 'charlie@gmail.com', '2005-09-30', 77);
+
+SELECT * FROM STUDENT WHERE marks > 70;
+SELECT AVG(marks) AS average_marks FROM STUDENT;
+SELECT MAX(marks) AS max_marks FROM STUDENT;
+SELECT * FROM STUDENT ORDER BY marks DESC;
+
+CREATE TABLE COURSE (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    course_name VARCHAR(50),
+    student_id INT,
+    FOREIGN KEY (student_id) REFERENCES STUDENT(id)
+);
+
+INSERT INTO COURSE (course_name, student_id) 
+VALUES
+('Math', 1),
+('Science', 2),
+('English', 3),
+('History', 4),
+('Computer Science', 5);
+
+SELECT s.name, s.marks, c.course_name
+FROM STUDENT s
+JOIN COURSE c ON s.id = c.student_id
+ORDER BY s.marks DESC;
+('Math', 1),
+('Science', 2),
+('English', 3),
+('History', 4),
+('Computer Science', 5);
+
+SELECT s.name, s.marks, c.course_name
+FROM STUDENT s
+JOIN COURSE c ON s.id = c.student_id
+ORDER BY s.marks DESC;
